@@ -1,17 +1,16 @@
-//
-//  DailyWalkApp.swift
-//  DailyWalk
-//
-//  Created by Naveennaidu Mummana on 19/11/25.
-//
-
 import SwiftUI
 
 @main
 struct DailyWalkApp: App {
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if hasCompletedOnboarding {
+                HomeView()
+            } else {
+                OnboardingView()
+            }
         }
     }
 }
